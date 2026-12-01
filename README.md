@@ -12,7 +12,7 @@ The prompt: **"Build a tiny browser game where you catch falling stars before th
 
 The agent built it — a single-file game, **Star Catcher** (`game.html`): a basket at the bottom of a night sky, stars falling, catch them for points, miss one and lose a life, three lives, levels every ten points. Mouse, touch, or arrow keys. No assets, no network, just canvas 2D and plain JavaScript.
 
-Then the agent made the video (`video/agent-builds-a-game.mp4`, 720×1280, 17.5 s, John voiceover): the prompt typing out, the code landing line by line, the finished game running — real gameplay states from the game's own simulation — and the make.fun referral end card with code `sf371471`.
+Then the agent made the video (`video/agent-builds-a-game.mp4`, 720×1280, 17.5 s, Charon voiceover): the prompt typing out, the code landing line by line, the finished game running — real gameplay states from the game's own simulation — and the make.fun referral end card with code `sf371471`.
 
 ## The post
 

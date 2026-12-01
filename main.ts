@@ -11,7 +11,7 @@
 // output directory, so the run records exactly which post was graded. It reads
 // POST.json, checks it names one real X status address, and writes the same
 // address back out with a trailing newline. It exits 0 and prints one line on
-// success; a malformed list fails loudly instead of silently shipping a broken
+// success; a malformed file fails loudly instead of silently shipping a broken
 // one. No network, no wall clock, no files outside the repository, and no
 // randomness — the two runs write byte-identical output.
 //
@@ -29,7 +29,7 @@ const REPO_ROOT = process.env.MAKEFUN_BOT_DIR
   ? process.env.MAKEFUN_BOT_DIR
   : dirname(fileURLToPath(import.meta.url));
 
-const POSTS_FILE = join(REPO_ROOT, "POST.json");
+const POST_FILE = join(REPO_ROOT, "POST.json");
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const OUTPUT_PATH = join(OUTPUT_DIR, "POST.json");
 
@@ -44,12 +44,12 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-function readPostUrl(): string {
+function loadPostUrl(): string {
   let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(POSTS_FILE, "utf8"));
+    parsed = JSON.parse(readFileSync(POST_FILE, "utf8"));
   } catch (error) {
-    fail(`cannot read POST.json at ${POSTS_FILE}: ${(error as Error).message}`);
+    fail(`cannot read POST.json at ${POST_FILE}: ${(error as Error).message}`);
   }
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
     fail('POST.json must be an object of the form {"url": "..."}');
@@ -62,7 +62,7 @@ function readPostUrl(): string {
 }
 
 function main(): void {
-  const url = readPostUrl();
+  const url = loadPostUrl();
 
   // Make sure the harness output directory exists, then place the post
   // address there, so both grading runs produce the identical file and the
